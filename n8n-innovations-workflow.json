@@ -1,0 +1,99 @@
+{
+  "name": "Unblur — AI Innovations Tracker",
+  "nodes": [
+    {
+      "id": "b2c3d4e5-0001-0001-0001-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "unblur-innovations",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "innovations",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "b2c3d4e5-0002-0002-0002-000000000002",
+      "name": "Fetch from APITube",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apitube.io/v1/news/everything",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "api_live_LYuF4uoUEtBmssfdXjmaWir953fjO9r1bp9LYvrcjgrceemUK"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "{\n  \"per_page\": 100,\n  \"sort.by\": \"published_at\",\n  \"sort.order\": \"desc\",\n  \"language\": \"en\",\n  \"q\": \"OpenAI OR Anthropic OR Google AI OR Microsoft AI OR Meta AI OR Nvidia OR Apple AI OR Amazon AI OR Mistral OR xAI OR IBM AI OR Salesforce AI OR Adobe AI OR Perplexity OR ElevenLabs launches OR releases OR announces OR introduces OR unveils OR update\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "b2c3d4e5-0003-0003-0003-000000000003",
+      "name": "Extract Innovations",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const results = $input.first().json.results || [];\n\nconst COMPANIES = {\n  'openai': { name: 'OpenAI', domain: 'openai.com' },\n  'chatgpt': { name: 'OpenAI', domain: 'openai.com' },\n  'gpt-4': { name: 'OpenAI', domain: 'openai.com' },\n  'sora': { name: 'OpenAI', domain: 'openai.com' },\n  'anthropic': { name: 'Anthropic', domain: 'anthropic.com' },\n  'claude': { name: 'Anthropic', domain: 'anthropic.com' },\n  'google': { name: 'Google', domain: 'google.com' },\n  'gemini': { name: 'Google', domain: 'google.com' },\n  'deepmind': { name: 'Google', domain: 'google.com' },\n  'microsoft': { name: 'Microsoft', domain: 'microsoft.com' },\n  'copilot': { name: 'Microsoft', domain: 'microsoft.com' },\n  'azure ai': { name: 'Microsoft', domain: 'microsoft.com' },\n  'meta': { name: 'Meta', domain: 'meta.com' },\n  'llama': { name: 'Meta', domain: 'meta.com' },\n  'apple': { name: 'Apple', domain: 'apple.com' },\n  'amazon': { name: 'Amazon', domain: 'amazon.com' },\n  'aws': { name: 'Amazon', domain: 'amazon.com' },\n  'alexa': { name: 'Amazon', domain: 'amazon.com' },\n  'nvidia': { name: 'Nvidia', domain: 'nvidia.com' },\n  'ibm': { name: 'IBM', domain: 'ibm.com' },\n  'watsonx': { name: 'IBM', domain: 'ibm.com' },\n  'salesforce': { name: 'Salesforce', domain: 'salesforce.com' },\n  'einstein': { name: 'Salesforce', domain: 'salesforce.com' },\n  'adobe': { name: 'Adobe', domain: 'adobe.com' },\n  'firefly': { name: 'Adobe', domain: 'adobe.com' },\n  'mistral': { name: 'Mistral', domain: 'mistral.ai' },\n  'xai': { name: 'xAI', domain: 'x.ai' },\n  'grok': { name: 'xAI', domain: 'x.ai' },\n  'perplexity': { name: 'Perplexity', domain: 'perplexity.ai' },\n  'elevenlabs': { name: 'ElevenLabs', domain: 'elevenlabs.io' },\n  'eleven labs': { name: 'ElevenLabs', domain: 'elevenlabs.io' },\n  'stability': { name: 'Stability AI', domain: 'stability.ai' },\n  'midjourney': { name: 'Midjourney', domain: 'midjourney.com' },\n  'hugging face': { name: 'Hugging Face', domain: 'huggingface.co' },\n  'oracle': { name: 'Oracle', domain: 'oracle.com' },\n  'cisco': { name: 'Cisco', domain: 'cisco.com' },\n  'samsung': { name: 'Samsung', domain: 'samsung.com' },\n  'zoom': { name: 'Zoom', domain: 'zoom.us' },\n  'notion': { name: 'Notion', domain: 'notion.so' },\n  'cohere': { name: 'Cohere', domain: 'cohere.com' },\n  'inflection': { name: 'Inflection AI', domain: 'inflection.ai' }\n};\n\nconst TYPE_KEYWORDS = {\n  'Product': ['launches', 'launch', 'releases', 'release', 'introduces', 'unveils', 'new model', 'new product', 'new app', 'debut'],\n  'Feature': ['adds', 'add', 'update', 'improves', 'enhances', 'now supports', 'new feature', 'rolls out', 'expands'],\n  'Service': ['service', 'api', 'platform', 'partnership', 'enterprise', 'subscription', 'cloud']\n};\n\nconst CATEGORY_KEYWORDS = {\n  'Text & Chat': ['text', 'writing', 'language', 'llm', 'chat', 'conversation', 'gpt', 'reasoning', 'summariz'],\n  'Image': ['image', 'visual', 'photo', 'picture', 'art', 'design', 'diffusion', 'generation'],\n  'Video': ['video', 'film', 'animation', 'video generation', 'veo', 'sora'],\n  'Audio': ['audio', 'voice', 'speech', 'music', 'sound', 'tts', 'eleven'],\n  'Automation': ['automation', 'workflow', 'agent', 'agentic', 'autonomous', 'automate'],\n  'Data Science': ['data', 'analytics', 'analysis', 'research', 'dataset'],\n  'Hardware': ['chip', 'gpu', 'hardware', 'processor', 'semiconductor', 'data center'],\n  'Productivity': ['productivity', 'assistant', 'copilot', 'workspace', 'office', 'meeting'],\n  'Security': ['security', 'privacy', 'safety', 'cyber', 'protect'],\n  'Business': ['enterprise', 'business', 'crm', 'erp', 'salesforce', 'b2b']\n};\n\nfunction detectCompany(article) {\n  const text = ((article.title || '') + ' ' + (article.description || '')).toLowerCase();\n  for (const [keyword, info] of Object.entries(COMPANIES)) {\n    if (text.includes(keyword)) return info;\n  }\n  for (const entity of (article.entities || [])) {\n    const ename = (entity.name || '').toLowerCase();\n    for (const [keyword, info] of Object.entries(COMPANIES)) {\n      if (ename.includes(keyword)) return info;\n    }\n  }\n  return null;\n}\n\nfunction detectType(title) {\n  const t = (title || '').toLowerCase();\n  for (const [type, keywords] of Object.entries(TYPE_KEYWORDS)) {\n    if (keywords.some(kw => t.includes(kw))) return type;\n  }\n  return 'Feature';\n}\n\nfunction detectCategory(title, description) {\n  const text = ((title || '') + ' ' + (description || '')).toLowerCase();\n  for (const [cat, keywords] of Object.entries(CATEGORY_KEYWORDS)) {\n    if (keywords.some(kw => text.includes(kw))) return cat;\n  }\n  return 'Miscellaneous';\n}\n\nfunction cleanTitle(title) {\n  if (!title) return 'Untitled';\n  return title\n    .replace(/\\s*[|\\u2013\\u2014-]\\s*[^|\\u2013\\u2014-]{3,60}$/, '')\n    .replace(/\\s{2,}/g, ' ')\n    .trim();\n}\n\nconst innovations = [];\nconst companyMap = {};\n\nfor (const article of results) {\n  if (article.language !== 'en' || article.is_duplicate) continue;\n  const company = detectCompany(article);\n  if (!company) continue;\n\n  const summaryParts = (article.summary || []).map(s => s.sentence);\n  const description = summaryParts[0] ||\n    (article.description || '').replace(/\\.\\.\\.\\(\\+\\d+ chars hidden\\)\\.\\.\\.\\[Upgrade subscription plan\\]/gi, '...').replace(/\\[Upgrade subscription plan\\]/gi, '').trim();\n\n  const title = cleanTitle(article.title);\n  const type = detectType(title);\n  const category = detectCategory(title, description);\n\n  innovations.push({\n    id: String(article.id),\n    date: article.published_at,\n    company: company.name,\n    companyDomain: company.domain,\n    name: title,\n    type,\n    category,\n    description,\n    url: (article.href && !article.href.includes('Upgrade subscription plan')) ? article.href : `https://${company.domain}`,\n    sentiment: (article.sentiment && article.sentiment.overall && article.sentiment.overall.polarity) || 'neutral'\n  });\n\n  if (!companyMap[company.name]) {\n    companyMap[company.name] = { name: company.name, domain: company.domain, count: 0 };\n  }\n  companyMap[company.name].count++;\n}\n\nconst leaderboard = Object.values(companyMap)\n  .sort((a, b) => b.count - a.count)\n  .map((c, i) => ({ ...c, rank: i + 1 }));\n\nreturn [{\n  json: {\n    innovations,\n    leaderboard,\n    total: innovations.length,\n    fetchedAt: new Date().toISOString()\n  }\n}];"
+      }
+    },
+    {
+      "id": "b2c3d4e5-0004-0004-0004-000000000004",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [900, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              },
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "Fetch from APITube", "type": "main", "index": 0 }]]
+    },
+    "Fetch from APITube": {
+      "main": [[{ "node": "Extract Innovations", "type": "main", "index": 0 }]]
+    },
+    "Extract Innovations": {
+      "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true },
+  "tags": []
+}

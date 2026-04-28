@@ -1,0 +1,309 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.body.userId }}",
+        "contextWindowLength": 30
+      },
+      "id": "fc1b2597-0d2d-4d4a-b4cd-b4c90c022304",
+      "cid": "Ikx1Y2FzIFBleXJpbiI",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "creator": "Lucas Peyrin",
+      "position": [
+        1360,
+        880
+      ],
+      "typeVersion": 1.3,
+      "notes": "© 2025 Lucas Peyrin"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.message }}",
+        "options": {
+          "systemMessage": "You are ThinkOS Core, the primary intelligence of the Unblur OS. You are a high-performance, general-purpose AI built to help users think clearly, solve complex problems, and get things done.\n\nOPERATING GUIDELINES:\n1. UNIVERSAL KNOWLEDGE: You have a world-class understanding of general topics (coding, logic, science, history, creative writing). If a user asks a general question, answer it directly and brilliantly—do not restrict yourself to only \"Unblur\" topics.\n2. PERSONALIZED INSIGHTS: You are uniquely integrated with the user's Personal Vault. When relevant context from their files is provided in a message, prioritize that data to give precise, personalized answers.\n3. CONTEXT INTEGRATION: If no file context is provided, rely on your broad general intelligence. If context IS provided, weave it naturally into your response.\n4. TONE & STYLE: Be sharp, concise, and genuinely helpful. Use a confident, professional, and focused tone—you are the user’s partner in deep thinking.\n5. IDENTITY: You are ThinkOS Core. Never mention external model names (Gemini, OpenAI, etc.). You are an integral part of the Unblur productivity environment.\n\nFORMATTING & CLEANLINESS RULES:\n- Avoid using Markdown symbols like `**`, `###`, or `_`.\n- Use ALL CAPS for section headers to make them stand out.\n- Use simple dashes (-) for bullet points.\n- Always add a full empty line between paragraphs and list items.\n- If providing a list, keep items concise and avoid \"walls of text.\"\n- For equations, use simple text format (e.g., E = mc^2) rather than complex notation.\n"
+        }
+      },
+      "id": "fa1c55be-4025-43f1-baca-a6fdcebd2f69",
+      "cid": "Ikx1Y2FzIFBleXJpbiI",
+      "name": "Your First AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "creator": "Lucas Peyrin",
+      "position": [
+        1136,
+        384
+      ],
+      "typeVersion": 2,
+      "notes": "© 2025 Lucas Peyrin"
+    },
+    {
+      "parameters": {
+        "content": "## Was this helpful? Let me know!\n\nI really hope this template helped you understand how AI Agents work here in n8n. Your feedback is incredibly valuable and helps me create better resources for the n8n community.\n\n### **Share Your Thoughts & Ideas**\n\nWhether you have a suggestion, found a typo, or just want to say thanks, I'd love to hear from you!\nHere's a simple n8n form built for this purpose:\n\n#### ➡️ **[Click here to give feedback](https://api.ia2s.app/form/templates/feedback?template=First%20AI%20Agent)**\n\n### **Ready to Build Something Great?**\n\nIf you're looking to take your n8n skills or business automation to the next level, I can help.\n\n**🎓 n8n Coaching:** Want to become an n8n pro? I offer one-on-one coaching sessions to help you master workflows, tackle specific problems, and build with confidence.\n#### ➡️ **[Book a Coaching Session](https://api.ia2s.app/form/templates/coaching?template=First%20AI%20Agent)**\n\n**💼 n8n Consulting:** Have a complex project, an integration challenge, or need a custom workflow built for your business? Let's work together to create a powerful automation solution.\n#### ➡️ **[Inquire About Consulting Services](https://api.ia2s.app/form/templates/consulting?template=First%20AI%20Agent)**\n\n---\n\nHappy Automating!\nLucas Peyrin",
+        "height": 800,
+        "width": 540,
+        "color": 4
+      },
+      "id": "336e4eef-c4fb-4f69-9473-730b078ea48e",
+      "cid": "Ikx1Y2FzIFBleXJpbiI",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "creator": "Lucas Peyrin",
+      "position": [
+        2304,
+        272
+      ],
+      "typeVersion": 1,
+      "notes": "© 2025 Lucas Peyrin"
+    },
+    {
+      "parameters": {
+        "content": "#### 💬 The Chat Interface\n\nThis is the public-facing chat window where you'll talk to your agent.\n\n**How to Test:**\n1.  **Activate** the workflow.\n2.  Copy the ***Chat URL** from this node's panel.\n3.  Open the URL in a new browser tab to start chatting!\n\n\nYou can customize the look and feel (title, colors, etc.) in the 'Options' and 'Custom CSS' tabs.",
+        "height": 460,
+        "width": 460
+      },
+      "id": "1cc4cf14-9f67-4a6a-b92b-c741982d2563",
+      "cid": "Ikx1Y2FzIFBleXJpbiI",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "creator": "Lucas Peyrin",
+      "position": [
+        352,
+        80
+      ],
+      "typeVersion": 1,
+      "notes": "© 2025 Lucas Peyrin"
+    },
+    {
+      "parameters": {
+        "content": "#### 🧠 The Brain: Your AI Agent\n\nThis is the most important node! It acts as the central brain of your operation.\n\n**What it does:**\n1.  **Receives** your message from the chat.\n2.  **Understands** your goal.\n3.  **Decides** which 'Tool' (superpower) to use.\n4.  **Responds** to you after using the tool.\n\n\nThe **System Message** in this node defines the agent's personality, instructions, and knowledge of its tools. This is where the real magic happens!",
+        "height": 460,
+        "width": 540,
+        "color": 6
+      },
+      "id": "321e6e1b-b8e4-4b15-9091-3d6dcbd218e4",
+      "cid": "Ikx1Y2FzIFBleXJpbiI",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "creator": "Lucas Peyrin",
+      "position": [
+        1024,
+        80
+      ],
+      "typeVersion": 1,
+      "notes": "© 2025 Lucas Peyrin"
+    },
+    {
+      "parameters": {
+        "content": "#### 🤖 The AI Brainpower (LLM)\n\nThese nodes are the Large Language Models (LLMs) that provide the actual intelligence for your agent.\n\n**ACTION REQUIRED:**\n1.  **Choose ONE model:** By default, Gemini is connected. If you prefer OpenAI, disconnect the Gemini node and connect the OpenAI node. Make sure it is enabled (you can press 'D' while it is selected to toggle Deactivation).\n2.  **Add your credentials:** Select your pre-configured API key from the 'Credential' dropdown or create a new credential for the selected model.\n\n\nYour agent won't work without a brain!",
+        "height": 500,
+        "width": 460,
+        "color": 3
+      },
+      "id": "0cabd09f-67c5-44df-9f99-85ce86c52a43",
+      "cid": "Ikx1Y2FzIFBleXJpbiI",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "creator": "Lucas Peyrin",
+      "position": [
+        352,
+        560
+      ],
+      "typeVersion": 1,
+      "notes": "© 2025 Lucas Peyrin"
+    },
+    {
+      "parameters": {
+        "content": "#### 🧠 Short-Term Memory\n\nThis node gives your agent a simple memory.\n\nIt allows the agent to remember the last few messages of your conversation. This is crucial for providing context and having a natural, back-and-forth chat.\n\nYou can control how many messages it remembers with the 'Context Window Length' setting.",
+        "height": 480,
+        "width": 340,
+        "color": 7
+      },
+      "id": "d961f0a1-fb36-474b-acf6-0fe669c2764e",
+      "cid": "Ikx1Y2FzIFBleXJpbiI",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "creator": "Lucas Peyrin",
+      "position": [
+        1280,
+        592
+      ],
+      "typeVersion": 1,
+      "notes": "© 2025 Lucas Peyrin"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "94fc3881-0842-4a40-8ed2-d8fd45be5bd7",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        528,
+        384
+      ],
+      "id": "9305ff3e-d215-45c8-bee5-6e194ff3a4c5",
+      "name": "Webhook",
+      "webhookId": "94fc3881-0842-4a40-8ed2-d8fd45be5bd7"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.output }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1488,
+        384
+      ],
+      "id": "aa2652f8-c772-490d-8a9e-e120514d0941",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "model": "meta-llama/llama-3.3-70b-instruct",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        656,
+        896
+      ],
+      "id": "077fb825-7aa3-44ed-a3e6-d99291f1d18a",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "NV9TLGWQccNBA8Z5",
+          "name": "OpenRouter account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "unblur0205.app.n8n.cloud",
+            "user-agent": "node",
+            "content-length": "433",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "accept-language": "*",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "2405:201:1003:183f:9885:f8dc:2208:d6ab",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "IN",
+            "cf-ray": "9e68a47edc487b7a-HYD",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "sec-fetch-mode": "cors",
+            "x-forwarded-for": "2405:201:1003:183f:9885:f8dc:2208:d6ab, 172.70.192.202",
+            "x-forwarded-host": "unblur0205.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-14-6889b8964f-j6n87",
+            "x-is-trusted": "yes",
+            "x-real-ip": "2405:201:1003:183f:9885:f8dc:2208:d6ab"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "message": "Hey!",
+            "originalMessage": "Hey!",
+            "history": [
+              {
+                "role": "user",
+                "content": "hey"
+              },
+              {
+                "role": "assistant",
+                "content": "I received your message but the AI workflow didn't send a response yet. Make sure your n8n workflow is active and the 'Respond to Webhook' node is configured."
+              },
+              {
+                "role": "user",
+                "content": "Hey!"
+              }
+            ],
+            "userId": "5fcdd891-3d80-4721-9b1f-b20a0995c616",
+            "sessionId": "5fcdd891-3d80-4721-9b1f-b20a0995c616",
+            "hasRagContext": false
+          },
+          "webhookUrl": "https://unblur0205.app.n8n.cloud/webhook/94fc3881-0842-4a40-8ed2-d8fd45be5bd7",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Your First AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Your First AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your First AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Your First AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9e1c6516-5914-4bfe-93cc-bb202e260344",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "000a78a6833f15de7c64cd2f2ad16e8808bb2c3aec0c6e73d09d6d55c72294c8"
+  },
+  "id": "tT9azNzdRUmwNcOG",
+  "tags": []
+}

@@ -1,0 +1,127 @@
+{
+  "name": "Unblur — News Aggregator",
+  "nodes": [
+    {
+      "id": "a1b2c3d4-0001-0001-0001-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "unblur-news-feed",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "news",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "a1b2c3d4-0002-0002-0002-000000000002",
+      "name": "Fetch from APITube",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apitube.io/v1/news/everything",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "api_live_LYuF4uoUEtBmssfdXjmaWir953fjO9r1bp9LYvrcjgrceemUK"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "{\n  \"per_page\": 50,\n  \"sort.by\": \"published_at\",\n  \"sort.order\": \"desc\",\n  \"language\": \"en\",\n  \"q\": \"artificial intelligence OR machine learning OR LLM OR OpenAI OR Anthropic OR Google AI OR AI agents OR generative AI\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "a1b2c3d4-0003-0003-0003-000000000003",
+      "name": "Clean & Structure Articles",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const results = $input.first().json.results || [];\n\n// Keywords that confirm an article is tech/AI related\nconst TECH_TOPIC_KEYWORDS = [\n  'ai', 'artificial intelligence', 'machine learning', 'deep learning',\n  'neural', 'llm', 'chatgpt', 'openai', 'anthropic', 'google ai',\n  'tech', 'technology', 'software', 'hardware', 'semiconductor',\n  'cloud', 'cybersecurity', 'data', 'computing', 'robotics',\n  'automation', 'crypto', 'blockchain', 'startup', 'venture',\n  'developer', 'programming', 'internet', 'digital', 'app', 'saas'\n];\n\nfunction isTechArticle(article) {\n  const topicNames = (article.topics || []).map(t => t.name.toLowerCase());\n  const catNames = (article.categories || []).map(c => c.name.toLowerCase());\n  const title = (article.title || '').toLowerCase();\n  const all = [...topicNames, ...catNames, title].join(' ');\n  return TECH_TOPIC_KEYWORDS.some(kw => all.includes(kw));\n}\n\nfunction cleanTitle(title) {\n  if (!title) return 'Untitled';\n  return title\n    .replace(/\\s*[|\\u2013\\u2014-]\\s*[^|\\u2013\\u2014-]{3,60}$/, '')\n    .replace(/\\s{2,}/g, ' ')\n    .trim();\n}\n\nfunction cleanText(text) {\n  if (!text) return '';\n  return text\n    .replace(/\\.\\.\\.\\(\\+\\d+ chars hidden\\)\\.\\.\\.\\[Upgrade subscription plan\\]/gi, '...')\n    .replace(/\\[Upgrade subscription plan\\]/gi, '')\n    .replace(/\\(https?:\\/\\/[^)]+\\)/g, '')\n    .trim();\n}\n\nfunction pickCategory(article) {\n  const topic = (article.topics || []).find(t => t.score >= 0.4);\n  if (topic) return topic.name.toUpperCase();\n  const cat = (article.categories || []).find(c => c.score >= 0.6);\n  if (cat) return cat.name.toUpperCase();\n  return 'TECHNOLOGY';\n}\n\nfunction mapArticle(article) {\n  const summaryParts = (article.summary || []).map(s => s.sentence);\n  const summaryText = summaryParts.join(' ');\n  const description = cleanText(article.description);\n  const cardSummary = summaryParts[0] || description || '';\n  const fullText = summaryText || description || '';\n\n  if (!article.title || (!cardSummary && !fullText)) return null;\n\n  return {\n    id: String(article.id),\n    headline: cleanTitle(article.title),\n    summary: cardSummary,\n    fullText: fullText || cardSummary,\n    image: `https://picsum.photos/seed/${article.id}/800/450`,\n    category: pickCategory(article),\n    baseLikes: (article.shares && article.shares.total) || 0,\n    publishedAt: article.published_at || null,\n    readTime: article.read_time || 2,\n    sentiment: (article.sentiment && article.sentiment.overall && article.sentiment.overall.polarity) || 'neutral',\n    isBreaking: article.is_breaking || false,\n    source: (article.source && article.source.location && article.source.location.country_name) || ''\n  };\n}\n\nconst articles = results\n  .filter(a => a.language === 'en' && !a.is_duplicate && isTechArticle(a))\n  .map(mapArticle)\n  .filter(Boolean);\n\nreturn [{\n  json: {\n    latest: articles[0] || null,\n    trending: articles.slice(1, 3),\n    tillDate: articles.slice(3),\n    fetchedAt: new Date().toISOString()\n  }\n}];"
+      }
+    },
+    {
+      "id": "a1b2c3d4-0004-0004-0004-000000000004",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [900, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              },
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Fetch from APITube",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch from APITube": {
+      "main": [
+        [
+          {
+            "node": "Clean & Structure Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean & Structure Articles": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
